@@ -40,7 +40,7 @@ class Generator {
     private static function GetSkuCode($item) {
 
         $result = DatabaseLocal::Query(
-            Generator::ParsePlaceholders(
+            self::ParsePlaceholders(
                 Vars::SKU_CODE_QUERY,
                 array('SKU' => $item->CustomLabel)
             )
@@ -53,7 +53,7 @@ class Generator {
                         . dechex($item->DesignID);
 
             DatabaseLocal::Query(
-                Generator::ParsePlaceholders(
+                self::ParsePlaceholders(
                     Vars::SKU_CODE_INSERT,
                     array(
                         'SKU' => $item->CustomLabel,
@@ -81,7 +81,7 @@ class Generator {
     private static function GetBarcode($label) {
 
         $result = Database::Query(
-            Generator::ParsePlaceholders(
+            self::ParsePlaceholders(
                 Vars::SKU_EAN_QUERY,
                 array('SKU' => $label)
             )
@@ -172,18 +172,18 @@ class Generator {
 
         $record = implode('<{_SEP_}>', Vars::$FILE_DEFAULT_VALUES);
 
-        $sku_code = Generator::GetSkuCode($item);
-        $dimensions = Generator::GetPackagingDimensions($item);
+        $sku_code = self::GetSkuCode($item);
+        $dimensions = self::GetPackagingDimensions($item);
 
-        Generator::Debug('Fetching EAN...');
-        $barcode = Generator::GetBarcode($item->CustomLabel);
+        self::Debug('Fetching EAN...');
+        $barcode = self::GetBarcode($item->CustomLabel);
 
-        Generator::Debug('Fetching ASIN...');
-        $asin = Generator::GetAmazonAsin($item->CustomLabel);
+        self::Debug('Fetching ASIN...');
+        $asin = self::GetAmazonAsin($item->CustomLabel);
 
-        $extended_description = Generator::ExtendedDescription($item->Description);
-        $short_description = Generator::ShortDescription($item->Description);
-        $sku_description = Generator::SkuDescription($item);
+        $extended_description = self::ExtendedDescription($item->Description);
+        $short_description = self::ShortDescription($item->Description);
+        $sku_description = self::SkuDescription($item);
 
         /*
         echo $item->CustomLabel . ' --- '
@@ -222,22 +222,22 @@ class Generator {
             'UNIT_LABEL' => $item->UnitLabel
         );
 
-        $record = Generator::ParsePlaceholders($record, $values);
+        $record = self::ParsePlaceholders($record, $values);
         return explode('<{_SEP_}>', $record);
     }
 
     public static function Debug($debug) {
 
         echo $debug . PHP_EOL;
-        $fh = fopen('../debug_' . Generator::$Name, 'a');
+        $fh = fopen('../debug_' . self::$Name, 'a');
         fwrite($fh, $debug . "\r\n");
         fclose($fh);
     }
 
     public static function ErrorLog($log) {
 
-        Generator::Debug($log);
-        $fh = fopen('../errors_' . Generator::$Name, 'a');
+        self::Debug($log);
+        $fh = fopen('../errors_' . self::$Name, 'a');
         fwrite($fh, $log . "\r\n");
         fclose($fh);
     }

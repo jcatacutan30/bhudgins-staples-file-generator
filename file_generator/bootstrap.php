@@ -3,7 +3,7 @@
 ini_set('display_errors', 1);
 ini_set("default_encoding","utf-8");
 ini_set('memory_limit', '-1');
-ini_set('include_path', ini_get('include_path') . ';C:\\Apache24\\htdocs\\staples\\classes');
+ini_set('include_path', ini_get('include_path') . ';C:\Server\htdocs\staples\classes');
 
 ob_implicit_flush();
 set_time_limit(0);
@@ -30,6 +30,8 @@ spl_autoload_register(
             unset ($pieces[0]);
 
         $name = implode('_', $pieces);
+		$name = str_replace('staples\\_', '', $name);
+		
         require_once($name . '.class.php');
     }
 );

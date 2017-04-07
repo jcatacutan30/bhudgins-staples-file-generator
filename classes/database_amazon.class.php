@@ -1,7 +1,5 @@
 <?php
 
-namespace staples;
-
 class DatabaseAmazon
 {
     public static $Connection = null;

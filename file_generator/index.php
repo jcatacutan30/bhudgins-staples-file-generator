@@ -2,8 +2,6 @@
 
 require_once('bootstrap.php');
 
-use staples;
-
 if (!isset($argv[1]) || !isset($argv[2]))
     exit ("Missing arguments to generate: ProductCodes, BrandLabel ");
 
@@ -55,9 +53,9 @@ foreach ($products as $product)
         'UNIT_CODES' => $product_units[$product]
     );
 
-    Generator::$Name = "{$product}_{$brand_label}";
+    \staples\Generator::$Name = "{$product}_{$brand_label}";
 
-    $sql = Generator::ParsePlaceholders(Vars::ITEMS_QUERY, $values);
+    $sql = \staples\Generator::ParsePlaceholders(Vars::ITEMS_QUERY, $values);
     $result = Database::Query($sql);
     $ctr = 0;
 
@@ -89,21 +87,21 @@ foreach ($products as $product)
 
     // End: Get All ASINS
 
-    $file_handle = fopen('../' . Generator::$Name . '.csv', 'w');
+    $file_handle = fopen('../' . \staples\Generator::$Name . '.csv', 'w');
     foreach ($result->Items as $item) {
 
         try {
 
             echo PHP_EOL . ($ctr + 1) . ' - ' . $item->CustomLabel . PHP_EOL;
 
-            $record = Generator::SetRecord($item);
+            $record = \staples\Generator::SetRecord($item);
 
         } catch (Exception $e) {
-            Generator::ErrorLog($e->getMessage());
+            \staples\Generator::ErrorLog($e->getMessage());
             continue;
         }
 
-        fwrite ($file_handle, Generator::CleanRecord($record));
+        fwrite ($file_handle, \staples\Generator::CleanRecord($record));
         $ctr++;
 
         if ($ctr >= 5000)

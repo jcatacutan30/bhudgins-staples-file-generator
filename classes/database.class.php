@@ -1,7 +1,5 @@
 <?php
 
-namespace staples;
-
 class Database
 {
     public static $Connection = null;
