@@ -1,4 +1,7 @@
 <?php
+
+namespace staples;
+
 class DatabaseLocal
 {
     public static $Connection = null;

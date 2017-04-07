@@ -1,5 +1,7 @@
 <?php
 
+namespace staples;
+
 class Vars {
 
     static $ASIN_CACHE = array();

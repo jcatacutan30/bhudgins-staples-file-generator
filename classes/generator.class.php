@@ -1,5 +1,7 @@
 <?php
 
+namespace staples;
+
 class Generator {
 
     static $Name = '';

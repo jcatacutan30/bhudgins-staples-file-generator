@@ -2,6 +2,8 @@
 
 require_once('bootstrap.php');
 
+use staples;
+
 if (!isset($argv[1]) || !isset($argv[2]))
     exit ("Missing arguments to generate: ProductCodes, BrandLabel ");
 
