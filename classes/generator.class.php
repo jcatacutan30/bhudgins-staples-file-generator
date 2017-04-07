@@ -41,7 +41,7 @@ namespace staples{
 
             $result = DatabaseLocal::Query(
                 self::ParsePlaceholders(
-                    Vars::SKU_CODE_QUERY,
+                    \Vars::SKU_CODE_QUERY,
                     array('SKU' => $item->CustomLabel)
                 )
             );
@@ -54,7 +54,7 @@ namespace staples{
 
                 DatabaseLocal::Query(
                     self::ParsePlaceholders(
-                        Vars::SKU_CODE_INSERT,
+                        \Vars::SKU_CODE_INSERT,
                         array(
                             'SKU' => $item->CustomLabel,
                             'SKU_CODE' => $sku_code
@@ -71,8 +71,8 @@ namespace staples{
 
         private static function GetAmazonAsin($label) {
 
-            if (isset(Vars::$ASIN_CACHE[$label]))
-                return Vars::$ASIN_CACHE[$label];
+            if (isset(\Vars::$ASIN_CACHE[$label]))
+                return \Vars::$ASIN_CACHE[$label];
 
             echo 'Cannot find ASIN' . PHP_EOL;
             throw new ErrorException ("Cannot find ASIN of " . $label);
@@ -82,7 +82,7 @@ namespace staples{
 
             $result = Database::Query(
                 self::ParsePlaceholders(
-                    Vars::SKU_EAN_QUERY,
+                    \Vars::SKU_EAN_QUERY,
                     array('SKU' => $label)
                 )
             );
@@ -170,7 +170,7 @@ namespace staples{
 
         public static function SetRecord($item) {
 
-            $record = implode('<{_SEP_}>', Vars::$FILE_DEFAULT_VALUES);
+            $record = implode('<{_SEP_}>', \Vars::$FILE_DEFAULT_VALUES);
 
             $sku_code = self::GetSkuCode($item);
             $dimensions = self::GetPackagingDimensions($item);
